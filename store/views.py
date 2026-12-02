@@ -11,6 +11,15 @@ def get_products(request):
     
     
 @api_view(['GET'])
+def get_product_detail(request, pk):
+    try:
+        product = Product.objects.get(pk=pk)
+        serializer = ProductSerializer(product, context={'request': request})
+    except Product.DoesNotExist:
+        return Response({'error': 'Product not found'}, status=404)
+    return Response(serializer.data)
+    
+@api_view(['GET'])
 def get_categories(request):
     categories = Category.objects.all()
     serializer = CategorySerializer(categories, many=True)
