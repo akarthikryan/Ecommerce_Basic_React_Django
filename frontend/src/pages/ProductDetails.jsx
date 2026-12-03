@@ -1,11 +1,13 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { useCart } from "../context/CartContext";
 function ProductDetail() {
     const { id } = useParams();
     const BASEURL = import.meta.env.VITE_DJANGO_BASEURL;
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const { addToCart } = useCart();
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -55,7 +57,7 @@ function ProductDetail() {
                             <img
                                 src={product.image}
                                 alt={product.name}
-                                className="h-64 w-full rounded-xl object-contain sm:h-80 md:h-96 lg:h-[450px]"
+                                className="h-64 w-full rounded-xl object-contain sm:h-80 md:h-96 lg:h-112.5"
                             />
                         </div>
 
@@ -87,7 +89,7 @@ function ProductDetail() {
                             </div>
 
                             <button
-                                className="mt-8 w-full rounded-xl bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition duration-300 hover:bg-blue-700 active:scale-[0.98] sm:w-auto sm:min-w-48"
+                               onClick={()=> addToCart(product)} className="mt-8 w-full rounded-xl bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition duration-300 hover:bg-blue-700 active:scale-[0.98] sm:w-auto sm:min-w-48"
                             >
                                 Add to Cart
                             </button>
